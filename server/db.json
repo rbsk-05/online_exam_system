@@ -1,0 +1,121 @@
+{
+  "users": [
+    {
+      "username": "teacher",
+      "password": "password",
+      "role": "teacher",
+      "name": "Teacher"
+    },
+    {
+      "username": "student",
+      "password": "password",
+      "role": "student",
+      "name": "Student"
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam-1",
+      "title": "General Knowledge Quiz",
+      "questions": [
+        {
+          "id": 1,
+          "text": "What is the capital of France?",
+          "options": [
+            "London",
+            "Berlin",
+            "Paris",
+            "Madrid"
+          ],
+          "correctOption": 2
+        },
+        {
+          "id": 2,
+          "text": "Which planet is known as the Red Planet?",
+          "options": [
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn"
+          ],
+          "correctOption": 1
+        }
+      ],
+      "createdAt": "2026-02-09T04:40:39.927Z"
+    },
+    {
+      "id": "1770612650983",
+      "title": "Maths",
+      "questions": [
+        {
+          "id": 1,
+          "text": "1+1",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "-1"
+          ],
+          "correctOption": 0
+        },
+        {
+          "id": 1770612875403,
+          "text": "1+0",
+          "options": [
+            "1.1",
+            "1",
+            "1.01",
+            "0.1"
+          ],
+          "correctOption": 1
+        }
+      ],
+      "createdAt": "2026-02-09T04:50:50.983Z"
+    }
+  ],
+  "results": [
+    {
+      "id": "1770612818976",
+      "examId": "exam-1",
+      "studentId": "student",
+      "score": 2,
+      "answers": {
+        "1": 2,
+        "2": 1
+      },
+      "submittedAt": "2026-02-09T04:53:38.976Z"
+    },
+    {
+      "id": "1770612826092",
+      "examId": "1770612650983",
+      "studentId": "student",
+      "score": 0,
+      "answers": {
+        "1": 2
+      },
+      "submittedAt": "2026-02-09T04:53:46.092Z"
+    },
+    {
+      "id": "1770612920559",
+      "examId": "1770612650983",
+      "studentId": "student",
+      "score": 2,
+      "answers": {
+        "1": 0,
+        "1770612875403": 1
+      },
+      "submittedAt": "2026-02-09T04:55:20.559Z"
+    },
+    {
+      "id": "1770612931352",
+      "examId": "exam-1",
+      "studentId": "student",
+      "score": 1,
+      "answers": {
+        "1": 2,
+        "2": 0
+      },
+      "submittedAt": "2026-02-09T04:55:31.352Z"
+    }
+  ]
+}
