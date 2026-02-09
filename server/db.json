@@ -11,6 +11,18 @@
       "password": "password",
       "role": "student",
       "name": "Student"
+    },
+    {
+      "username": "darshan",
+      "password": "darshan",
+      "role": "student",
+      "name": "darshan m"
+    },
+    {
+      "username": "rbsk",
+      "password": "rbsk",
+      "role": "teacher",
+      "name": "rbsk"
     }
   ],
   "exams": [
@@ -116,6 +128,17 @@
         "2": 0
       },
       "submittedAt": "2026-02-09T04:55:31.352Z"
+    },
+    {
+      "id": "1770613214256",
+      "examId": "exam-1",
+      "studentId": "darshan",
+      "score": 1,
+      "answers": {
+        "1": 0,
+        "2": 1
+      },
+      "submittedAt": "2026-02-09T05:00:14.256Z"
     }
   ]
 }

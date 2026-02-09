@@ -108,6 +108,48 @@ app.get('/api/results', async (req, res) => {
 });
 
 
+// Analytics
+import { spawn } from 'child_process';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.post('/api/analytics/:examId', (req, res) => {
+    const { examId } = req.params;
+    const pythonProcess = spawn('python', [path.join(__dirname, 'analytics.py'), examId]);
+
+    let dataString = '';
+
+    pythonProcess.stdout.on('data', (data) => {
+        dataString += data.toString();
+    });
+
+    pythonProcess.stderr.on('data', (data) => {
+        console.error(`Python Error: ${data}`);
+    });
+
+    pythonProcess.on('close', (code) => {
+        try {
+            const result = JSON.parse(dataString);
+            if (result.error) {
+                res.status(400).json({ success: false, message: result.error });
+            } else {
+                res.json({ 
+                    success: true, 
+                    imageUrl: result.imageUrl,
+                    individualData: result.individualData,
+                    groupStats: result.groupStats
+                });
+            }
+        } catch (e) {
+            console.error("Failed to parse python output:", dataString);
+            res.status(500).json({ success: false, message: 'Analytics generation failed' });
+        }
+    });
+});
+
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
